@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AuthService } from '../../services/auth.service';
+import { Store } from '@ngxs/store';
+import { Login } from '../../store/auth.actions';
 import { UserService } from '../../services/user.service';
 
 @Component({
@@ -16,7 +17,7 @@ import { UserService } from '../../services/user.service';
 export class AuthForm {
   private readonly formBuilder = inject(FormBuilder);
   private readonly userService = inject(UserService);
-  private readonly authService = inject(AuthService);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly changeDetector = inject(ChangeDetectorRef);
@@ -61,22 +62,21 @@ export class AuthForm {
 
     this.loading = true;
     const { name, email, password } = this.form.getRawValue();
-    const request =
-      this.mode === 'signup'
-        ? this.userService.create({ name, email, password })
-        : this.userService.login({ email, password });
+    if (this.mode === 'login') {
+      this.store.dispatch(
+        new Login({
+          email,
+          nom: email.split('@')[0] || 'Utilisateur',
+        }),
+      );
+      this.finishLogin();
+      return;
+    }
 
-    request.subscribe({
+    this.userService.create({ name, email, password }).subscribe({
       next: () => {
-        this.loading = false;
-        this.authService.setAuthenticated(true);
-        this.form.reset();
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-        const destination =
-          returnUrl?.startsWith('/') && !returnUrl.startsWith('//')
-            ? returnUrl
-            : '/dashboard';
-        void this.router.navigateByUrl(destination);
+        this.store.dispatch(new Login({ email, nom: name }));
+        this.finishLogin();
       },
       error: (error: HttpErrorResponse) => {
         this.loading = false;
@@ -87,5 +87,16 @@ export class AuthForm {
         this.changeDetector.markForCheck();
       },
     });
+  }
+
+  private finishLogin(): void {
+    this.loading = false;
+    this.form.reset();
+    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+    const destination =
+      returnUrl?.startsWith('/') && !returnUrl.startsWith('//')
+        ? returnUrl
+        : '/dashboard';
+    void this.router.navigateByUrl(destination);
   }
 }

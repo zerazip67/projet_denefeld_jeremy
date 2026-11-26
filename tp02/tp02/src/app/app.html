@@ -4,6 +4,12 @@
       <h1>Déclarer une pollution</h1>
       <p class="intro">Connectez-vous pour gérer les déclarations de pollution.</p>
     </div>
+    @if (isAuthenticated()) {
+      <nav class="session" aria-label="Session utilisateur">
+        <span>Connecté·e : {{ username() }}</span>
+        <button type="button" (click)="logout()">Déconnexion</button>
+      </nav>
+    }
   </header>
 
   <router-outlet />

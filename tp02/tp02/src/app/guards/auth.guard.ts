@@ -1,13 +1,14 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { Store } from '@ngxs/store';
+import { AuthState } from '../store/auth.state';
 
 export const authGuard: CanActivateFn = (_route, state) => {
-  const authService = inject(AuthService);
+  const store = inject(Store);
   const router = inject(Router);
 
   return (
-    authService.isAuthenticated() ||
+    store.selectSnapshot(AuthState.isAuthenticated) ||
     router.createUrlTree(['/auth'], {
       queryParams: { returnUrl: state.url },
     })
@@ -15,8 +16,10 @@ export const authGuard: CanActivateFn = (_route, state) => {
 };
 
 export const guestGuard: CanActivateFn = () => {
-  const authService = inject(AuthService);
+  const store = inject(Store);
   const router = inject(Router);
 
-  return authService.isAuthenticated() ? router.createUrlTree(['/dashboard']) : true;
+  return store.selectSnapshot(AuthState.isAuthenticated)
+    ? router.createUrlTree(['/dashboard'])
+    : true;
 };

@@ -100,6 +100,32 @@ app-root > .page > header > div {
   max-width: 680px;
 }
 
+app-root > .page > header .session {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  padding-left: 24px;
+  white-space: nowrap;
+}
+
+app-root > .page > header .session button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #d7f36a;
+  border-radius: 3px;
+  background: transparent;
+  color: #fffefa;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+app-root > .page > header .session button:hover {
+  background: #d7f36a;
+  color: var(--green-dark);
+}
+
 app-root > .page > header h1 {
   max-width: 12ch;
   margin: 0;
@@ -136,6 +162,13 @@ app-root > .page > header .intro {
     min-height: 230px;
     margin-bottom: 32px;
     padding: 36px 27px;
+  }
+
+  app-root > .page > header .session {
+    position: absolute;
+    right: 20px;
+    bottom: 14px;
+    padding-left: 0;
   }
 
   app-root > .page > header::before {

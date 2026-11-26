@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { provideRouter, Router } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
+import { provideStore, Store } from '@ngxs/store';
 import { authGuard, guestGuard } from './auth.guard';
-import { AuthService } from '../services/auth.service';
+import { AuthState } from '../store/auth.state';
+import { Login } from '../store/auth.actions';
 
 @Component({
   standalone: true,
@@ -14,6 +16,7 @@ describe('authentication guards', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [
+        provideStore([AuthState]),
         provideRouter([
           { path: 'auth', component: RouteStub, canActivate: [guestGuard] },
           { path: 'dashboard', component: RouteStub, canActivate: [authGuard] },
@@ -31,7 +34,9 @@ describe('authentication guards', () => {
   });
 
   it('redirects authenticated users away from the authentication page', async () => {
-    TestBed.inject(AuthService).setAuthenticated(true);
+    TestBed.inject(Store).dispatch(
+      new Login({ email: 'pollueur@example.com', nom: 'Pollueur' }),
+    );
     const router = TestBed.inject(Router);
 
     await router.navigateByUrl('/auth');
