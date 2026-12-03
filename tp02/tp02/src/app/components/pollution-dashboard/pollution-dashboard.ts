@@ -13,11 +13,18 @@ import { Pollution, PollutionInput } from '../../models/pollution';
 import { PollutionLevelPipe } from '../../pipes/pollution-level.pipe';
 import { PollutionService } from '../../services/pollution.service';
 import { UserService } from '../../services/user.service';
+import { FavoriteToggle } from '../favorite-toggle/favorite-toggle';
 
 @Component({
   selector: 'app-pollution-dashboard',
   standalone: true,
-  imports: [FormsModule, PollutionForm, HighlightPollutionDirective, PollutionLevelPipe],
+  imports: [
+    FormsModule,
+    PollutionForm,
+    HighlightPollutionDirective,
+    PollutionLevelPipe,
+    FavoriteToggle,
+  ],
   templateUrl: './pollution-dashboard.html',
   styleUrl: './pollution-dashboard.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

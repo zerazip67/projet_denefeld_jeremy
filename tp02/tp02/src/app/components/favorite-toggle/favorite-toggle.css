@@ -1,0 +1,34 @@
+:host {
+  display: inline-flex;
+}
+
+.favorite-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid #e3c2b9;
+  border-radius: 3px;
+  background: #fff8f4;
+  color: #913e2b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.favorite-toggle:hover {
+  transform: translateY(-2px);
+  background: #fae9e3;
+}
+
+.favorite-toggle span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.favorite-toggle[aria-pressed='true'] span {
+  color: #bd593b;
+}

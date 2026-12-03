@@ -4,12 +4,17 @@
       <h1>Déclarer une pollution</h1>
       <p class="intro">Connectez-vous pour gérer les déclarations de pollution.</p>
     </div>
+    <!-- Ex05 -->
     @if (isAuthenticated()) {
       <nav class="session" aria-label="Session utilisateur">
         <span>Connecté·e : {{ username() }}</span>
+        <a routerLink="/favoris" class="favorites-link">
+          Favoris <span class="favorites-count">{{ favoritesCount() }}</span>
+        </a>
         <button type="button" (click)="logout()">Déconnexion</button>
       </nav>
     }
+    <!-- /Ex05 -->
   </header>
 
   <router-outlet />

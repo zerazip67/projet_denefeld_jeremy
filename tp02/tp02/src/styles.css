@@ -100,6 +100,7 @@ app-root > .page > header > div {
   max-width: 680px;
 }
 
+/* Ex05 */
 app-root > .page > header .session {
   display: flex;
   align-items: center;
@@ -125,6 +126,28 @@ app-root > .page > header .session button:hover {
   background: #d7f36a;
   color: var(--green-dark);
 }
+
+app-root > .page > header .favorites-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+app-root > .page > header .favorites-count {
+  display: inline-grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--acid);
+  color: var(--green-dark);
+  font-size: 11px;
+}
+/* /Ex05 */
 
 app-root > .page > header h1 {
   max-width: 12ch;
@@ -168,7 +191,12 @@ app-root > .page > header .intro {
     position: absolute;
     right: 20px;
     bottom: 14px;
+    max-width: calc(100% - 40px);
     padding-left: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 9px;
+    white-space: normal;
   }
 
   app-root > .page > header::before {
@@ -177,8 +205,11 @@ app-root > .page > header .intro {
     font-size: 9px;
   }
 
+  /* Ex05 */
+
   app-root > .page > header h1 {
     font-size: clamp(42px, 11vw, 62px);
     letter-spacing: -2px;
   }
+  /* /Ex05 */
 }

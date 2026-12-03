@@ -19,6 +19,7 @@
         <p><a [href]="pollution.photo" target="_blank" rel="noopener noreferrer">Voir la photo</a></p>
       }
       <div class="actions">
+        <app-favorite-toggle [pollution]="pollution" />
         <button type="button" (click)="modifierPollution(pollution)">Modifier</button>
         <button class="secondaire" type="button" (click)="annulerEdition()">Retour à la liste</button>
       </div>
@@ -69,6 +70,7 @@
               <p>{{ pollution.lieu }} · {{ pollution.date }}</p>
             </div>
             <div class="actions">
+              <app-favorite-toggle [pollution]="pollution" />
               <button class="secondaire" type="button" (click)="afficherDetail(pollution)">Détail</button>
               <button class="secondaire" type="button" (click)="modifierPollution(pollution)">Modifier</button>
               <button class="supprimer" type="button" (click)="supprimerPollution(pollution)">Supprimer</button>

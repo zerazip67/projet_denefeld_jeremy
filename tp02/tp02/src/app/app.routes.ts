@@ -16,6 +16,14 @@ export const routes: Routes = [
         (module) => module.PollutionDashboard,
       ),
   },
+  {
+    path: 'favoris',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./components/favorites-page/favorites-page').then(
+        (module) => module.FavoritesPage,
+      ),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'auth' },
   { path: '**', redirectTo: 'auth' },
 ];

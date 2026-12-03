@@ -1,3 +1,4 @@
+// Ex05
 import { Selector, State, Action, StateContext } from '@ngxs/store';
 import { AuthStateModel, UserProfile } from '../models/auth-state.model';
 import { Login, Logout } from './auth.actions';
@@ -46,3 +47,4 @@ export class AuthState {
     });
   }
 }
+// /Ex05

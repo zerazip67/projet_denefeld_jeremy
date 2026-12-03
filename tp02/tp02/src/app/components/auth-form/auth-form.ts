@@ -2,8 +2,10 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+// Ex05
 import { Store } from '@ngxs/store';
 import { Login } from '../../store/auth.actions';
+// /Ex05
 import { UserService } from '../../services/user.service';
 
 @Component({
@@ -17,7 +19,9 @@ import { UserService } from '../../services/user.service';
 export class AuthForm {
   private readonly formBuilder = inject(FormBuilder);
   private readonly userService = inject(UserService);
+  // Ex05
   private readonly store = inject(Store);
+  // /Ex05
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly changeDetector = inject(ChangeDetectorRef);
@@ -62,6 +66,7 @@ export class AuthForm {
 
     this.loading = true;
     const { name, email, password } = this.form.getRawValue();
+    // Ex05
     if (this.mode === 'login') {
       this.store.dispatch(
         new Login({
@@ -72,11 +77,14 @@ export class AuthForm {
       this.finishLogin();
       return;
     }
+    // /Ex05
 
     this.userService.create({ name, email, password }).subscribe({
       next: () => {
+        // Ex05
         this.store.dispatch(new Login({ email, nom: name }));
         this.finishLogin();
+        // /Ex05
       },
       error: (error: HttpErrorResponse) => {
         this.loading = false;
@@ -89,6 +97,7 @@ export class AuthForm {
     });
   }
 
+  // Ex05
   private finishLogin(): void {
     this.loading = false;
     this.form.reset();
@@ -99,4 +108,5 @@ export class AuthForm {
         : '/dashboard';
     void this.router.navigateByUrl(destination);
   }
+  // /Ex05
 }

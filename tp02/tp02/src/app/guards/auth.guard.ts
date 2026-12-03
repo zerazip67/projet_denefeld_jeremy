@@ -1,8 +1,11 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+// Ex05
 import { Store } from '@ngxs/store';
 import { AuthState } from '../store/auth.state';
+// /Ex05
 
+// Ex05
 export const authGuard: CanActivateFn = (_route, state) => {
   const store = inject(Store);
   const router = inject(Router);
@@ -23,3 +26,4 @@ export const guestGuard: CanActivateFn = () => {
     ? router.createUrlTree(['/dashboard'])
     : true;
 };
+// /Ex05

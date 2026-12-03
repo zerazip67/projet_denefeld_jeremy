@@ -1,0 +1,32 @@
+<section class="favorites-page">
+  <div class="favorites-heading">
+    <div>
+      <p class="eyebrow">VOTRE SÉLECTION</p>
+      <h2>Mes Favoris</h2>
+      <p>Retrouvez ici les signalements que vous souhaitez suivre.</p>
+    </div>
+    @if (favorites().length > 0) {
+      <button class="clear-favorites" type="button" (click)="clearFavorites()">
+        Vider tous mes favoris
+      </button>
+    }
+  </div>
+
+  @if (favorites().length === 0) {
+    <p class="empty-favorites">Aucun favori enregistré.</p>
+  } @else {
+    <div class="favorites-list">
+      @for (pollution of favorites(); track pollution.id) {
+        <article class="favorite-card">
+          <div>
+            <span class="badge">{{ pollution.type }}</span>
+            <h3>{{ pollution.titre }}</h3>
+            <p>{{ pollution.lieu }} · {{ pollution.date }}</p>
+            <p>{{ pollution.description }}</p>
+          </div>
+          <app-favorite-toggle [pollution]="pollution" />
+        </article>
+      }
+    </div>
+  }
+</section>

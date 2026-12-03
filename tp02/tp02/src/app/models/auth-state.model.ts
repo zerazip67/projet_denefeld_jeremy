@@ -1,3 +1,4 @@
+// Ex05
 export interface UserProfile {
   id: number;
   email: string;
@@ -9,3 +10,4 @@ export interface AuthStateModel {
   user: UserProfile | null;
   isAuthenticated: boolean;
 }
+// /Ex05
