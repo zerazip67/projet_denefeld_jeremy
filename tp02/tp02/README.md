@@ -28,7 +28,9 @@ Copy-Item .env.example .env
 ```
 
 Renseignez `DATABASE_URL` dans `api/.env`, ou définissez `DB_HOST`, `DB_PORT`,
-`DB_USER`, `DB_PASSWORD` et `DB_NAME`. Le fichier `.env` est ignoré par Git.
+`DB_USER`, `DB_PASSWORD` et `DB_NAME`. Définissez également
+`ACCESS_TOKEN_SECRET` avec une valeur aléatoire longue et privée. Le fichier
+`.env` est ignoré par Git.
 Puis démarrez le backend :
 
 ```powershell
@@ -39,8 +41,12 @@ L’API écoute sur `http://localhost:3000` :
 
 - `GET /health` vérifie que le serveur fonctionne.
 - `POST /api/users` crée un utilisateur; `GET /api/users` renvoie la liste.
-- `GET /api/pollutions` et `GET /api/pollutions/:id` listent les déclarations
-  et affichent leur détail.
+- `POST /api/utilisateur/login` (ou `/api/users/login`) authentifie un compte
+  avec `{ "email", "password" }`. En cas de succès, la réponse inclut
+  `Authorization: Bearer <token>` et un profil sans mot de passe.
+- `GET /api/pollutions` et `GET /api/pollutions/:id` nécessitent ce jeton dans
+  l'en-tête `Authorization: Bearer <token>`. Les jetons d'accès expirent après
+  30 minutes; aucun jeton de rafraîchissement n'est utilisé.
 - `POST /api/pollutions` crée une déclaration.
 - `PUT /api/pollutions/:id` modifie une déclaration.
 - `DELETE /api/pollutions/:id` supprime une déclaration.
@@ -56,10 +62,16 @@ hash; ils ne sont jamais inclus dans la réponse de l'API. Les erreurs de
 validation renvoient `400`, les adresses déjà utilisées `409` et les
 identifiants de pollution inconnus `404`.
 
-Pour tester la route depuis PowerShell :
+Pour tester les routes depuis PowerShell, connectez-vous puis réutilisez le
+jeton retourné dans l'en-tête `Authorization` :
 
 ```powershell
-Invoke-RestMethod http://localhost:3000/api/pollutions
+$login = Invoke-WebRequest http://localhost:3000/api/utilisateur/login `
+  -Method Post -ContentType 'application/json' `
+  -Body '{"email":"utilisateur@example.com","password":"motdepasse"}'
+$token = $login.Headers.Authorization -replace '^Bearer ', ''
+Invoke-RestMethod http://localhost:3000/api/pollutions `
+  -Headers @{ Authorization = "Bearer $token" }
 ```
 
 Le formulaire Angular utilise `/api/pollutions`; chaque déclaration

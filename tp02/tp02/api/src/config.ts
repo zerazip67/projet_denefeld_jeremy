@@ -13,3 +13,5 @@ export const databaseUrl =
   )}@${requiredEnv("DB_HOST")}:${process.env.DB_PORT || "5432"}/${encodeURIComponent(
     requiredEnv("DB_NAME")
   )}`;
+
+export const accessTokenSecret = requiredEnv("ACCESS_TOKEN_SECRET");

@@ -9,4 +9,5 @@ export default (app: Application): void => {
   router.post("/", usersController.create);
 
   app.use("/api/users", router);
+  app.use("/api/utilisateur", router);
 };

@@ -1,6 +1,8 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import { Request, Response } from "express";
+import jwt from "jsonwebtoken";
 import { UniqueConstraintError } from "sequelize";
+import { accessTokenSecret } from "../config";
 import db from "../models";
 
 const Users = db.users;
@@ -130,7 +132,17 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    res.status(200).json({
+    const token = jwt.sign(
+      { name: user.name, email: user.email },
+      accessTokenSecret,
+      {
+        algorithm: "HS256",
+        expiresIn: "30m",
+        subject: String(user.id)
+      }
+    );
+
+    res.setHeader("Authorization", `Bearer ${token}`).status(200).json({
       id: user.id,
       name: user.name,
       email: user.email
